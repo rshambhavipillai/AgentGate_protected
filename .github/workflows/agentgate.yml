@@ -21,4 +21,3 @@ jobs:
       - uses: rshambhavipillai/AgentGate@v0.1.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          dry-run: "true"

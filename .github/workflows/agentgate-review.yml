@@ -23,4 +23,3 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           head-sha: ${{ github.event.workflow_run.head_sha }}
-          dry-run: "true"
