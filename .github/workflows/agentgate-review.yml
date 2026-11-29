@@ -1,0 +1,26 @@
+name: AgentGate re-evaluate
+
+on:
+  workflow_run:
+    workflows: ["AgentGate review trigger"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  checks: write
+
+concurrency:
+  group: agentgate-review-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: rshambhavipillai/AgentGate@v0.1.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          head-sha: ${{ github.event.workflow_run.head_sha }}
+          dry-run: "true"

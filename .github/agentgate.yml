@@ -1,0 +1,24 @@
+# AgentGate configuration
+# Read from the default branch only.
+
+mode: agents-only
+
+agents:
+  bots: ["Copilot", "copilot-swe-agent[bot]", "copilot-swe-agent", "devin-ai-integration[bot]"]
+  branch_prefixes: ["copilot/", "codex/", "cursor/"]
+  commit_markers: ["Co-Authored-By: Claude", "Generated with Claude Code"]
+  committer_names: ["cursoragent"]
+  label: agent-authored
+
+reviewers:
+  default: [rshambhavipillai]
+  maintainers: [rshambhavipillai]
+  admins: [rshambhavipillai]
+
+trust_collaborators: true
+
+tiers:
+  low:      { max: 2, approvals: 1 }
+  medium:   { max: 5, approvals: 1, from: maintainers }
+  high:     { max: 9, approvals: 2, at_least_one_from: maintainers }
+  critical: {         approvals: 2, at_least_one_from: admins }
